@@ -1,0 +1,64 @@
+---
+/** The work section is laid out like a palace front: a wall of arched windows. */
+import { projects } from '../config/projects';
+import SampleArt from './art/SampleArt.astro';
+const samples = projects.some((p) => p.sample);
+---
+<section class="work on-cream" id="work">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="heading" data-lines>If this were yours</h2>
+      {samples && <p class="lead">These are sample designs we made to show our range. None of them is a client project.</p>}
+    </div>
+    <ul class="facade">
+      {projects.map((p) => {
+        const Tag = p.url ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="bay" {...(p.url ? { href: p.url } : {})}>
+              <div class="window">
+                <div class="glass">
+                  <div class="pan" data-pan>
+                    {p.sample ? <SampleArt name={p.sample} label={p.alt} /> : <img src={p.image} alt={p.alt} width="800" height="1328" loading="lazy" decoding="async" />}
+                  </div>
+                </div>
+                <svg class="frame" viewBox="0 0 104 138" aria-hidden="true">
+                  <path d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138" /><circle cx="52" cy="-7" r="3.4" /><rect x="-5" y="137" width="114" height="5.5" rx="1.3" />
+                </svg>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.sample ? `Sample ${p.kind.toLowerCase()}` : p.kind}</p>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .work { padding-block: var(--space); background: var(--color-cream-deep); }
+  .top { display: grid; gap: 20px; }
+  .top .lead { max-width: 27em; }
+  .facade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px clamp(26px, 7vw, 100px); margin-top: clamp(56px, 7vw, 96px); padding-inline: 8px; }
+  .bay { display: block; color: inherit; }
+  .window { position: relative; aspect-ratio: 104 / 138; }
+  .glass { position: absolute; inset: 0; clip-path: url(#arch-clip); overflow: hidden; background: var(--color-indigo); }
+  .pan :global(img) { display: block; width: 100%; height: auto; }
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .frame path { fill: none; stroke: var(--color-indigo); stroke-width: 2.6; stroke-linejoin: round; }
+  .frame circle, .frame rect { fill: var(--color-indigo); }
+  h3 { margin-top: 1.3em; font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.75rem); font-weight: 450; line-height: 1.1; letter-spacing: -0.01em; }
+  .bay p { margin-top: 0.3em; font-size: 0.95rem; }
+  @media (hover: hover) {
+    .glass { transition: transform 0.6s var(--ease-ink); }
+    .bay:hover .glass { transform: scale(1.025); }
+  }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: 1fr auto; align-items: end; }
+    .facade { grid-template-columns: repeat(3, 1fr); row-gap: 88px; }
+    /* The middle bays sit lower, like a stepped palace front. */
+    .facade li:nth-child(3n + 2) { translate: 0 72px; }
+    .work { padding-bottom: calc(var(--space) + 72px); }
+  }
+</style>

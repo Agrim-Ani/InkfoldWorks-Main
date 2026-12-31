@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import display from '../assets/fonts/fraunces-display.woff2?url';
+import sans from '../assets/fonts/manrope.woff2?url';
+import { site } from '../config/site';
+import LogoSprite from '../components/LogoSprite.astro';
+import Intro from '../components/Intro.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; intro?: boolean; noindex?: boolean; schema?: object }
+const { title = site.title, description = site.description, intro = false, noindex = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL('/og.png', site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      Runs before the first paint. "motion" turns on the animated layouts.
+      Without it (reduced motion, or no JavaScript) every section is a calm,
+      complete, static page. If the animation script fails to load, we fall back.
+    -->
+    <script is:inline define:vars={{ intro }}>
+      (() => {
+        const html = document.documentElement;
+        html.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        html.classList.add('motion');
+        try { if (intro && !location.hash && !localStorage.getItem('inkfold-intro')) html.classList.add('intro'); } catch {}
+        setTimeout(() => { if (!window.__inkfoldReady) html.classList.remove('motion'); }, 10000);
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#1e2b5c" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Inkfold Works badge beside the line: Every great business starts with an if" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <LogoSprite />
+    <Header />
+    <main id="main" tabindex="-1" style="outline:none"><slot /></main>
+    <Footer />
+    {intro && <Intro />}
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

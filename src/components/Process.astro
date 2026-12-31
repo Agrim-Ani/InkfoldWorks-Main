@@ -1,0 +1,189 @@
+---
+/**
+ * Design, Code, Deliver. The same page is drawn three times, piece for piece:
+ * as a sketch, as code and finished. With motion on, the three pictures share
+ * one arch and wipe into each other. Without it, they stand side by side.
+ */
+import { steps, timelines } from '../config/content';
+const code = [
+  { y: 128, x: 160, t: '<header>', c: 'a' },
+  { y: 170, x: 96, t: '<img src="window.avif"', c: 'b' },
+  { y: 196, x: 120, t: 'alt="A vase', c: 'c' },
+  { y: 222, x: 120, t: 'in a niche">', c: 'c' },
+  { y: 262, x: 36, t: '</header>', c: 'a' },
+  { y: 306, x: 36, t: '<h1>Good things for', c: 'b' },
+  { y: 332, x: 60, t: 'quiet rooms</h1>', c: 'b' },
+  { y: 370, x: 36, t: '<p>Made in small batches.</p>', c: 'a' },
+  { y: 414, x: 36, t: '<a class="button">Shop</a>', c: 'c' },
+  { y: 462, x: 36, t: '<ul class="products">', c: 'a' },
+  { y: 488, x: 60, t: '<li>Vase</li>', c: 'b' },
+  { y: 514, x: 60, t: '<li>Lamp</li>', c: 'b' },
+  { y: 540, x: 60, t: '<li>Bowl</li>', c: 'b' },
+];
+---
+<section class="process on-indigo" id="process" data-process>
+  <div class="arcade" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="wrap inner">
+      <h2 class="heading" data-lines>If you can picture it, we can build it</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-step>
+            <div class="art" aria-hidden="true">
+              <div class="glass">
+                <div class="sheet" data-sheet>
+                  <div class="sheet-in" data-sheet-in>
+                    {i === 0 && (
+                      <svg viewBox="0 0 416 552">
+                        <rect width="416" height="552" fill="#fbf3e4" />
+                        <g class="pencil" data-pencil>
+                          <path pathLength="1" d="M14 258C92 254 208 262 403 256" />
+                          <path pathLength="1" d="M118 258C116 224 119 196 121 176C124 142 168 122 208 96C246 121 291 143 295 178C298 206 296 232 297 257" />
+                          <path pathLength="1" d="M247 164C250 187 231 203 208 203C185 203 168 186 169 163C170 141 187 125 209 126C231 127 246 143 246 166" />
+                          <path pathLength="1" d="M182 256C164 232 168 206 188 192C191 184 190 178 189 170H228C226 178 227 186 231 192C250 207 254 234 236 257" />
+                          <path pathLength="1" d="M36 302C48 288 56 312 68 298S92 310 104 297S128 311 142 298S166 309 180 297S204 309 218 298S240 308 252 299" />
+                          <path pathLength="1" d="M36 332C50 320 58 342 70 329S96 341 108 328S134 340 146 329S166 338 178 330" />
+                          <path pathLength="1" d="M36 362C120 359 200 365 318 361" />
+                          <path pathLength="1" d="M37 390C80 387 120 391 163 389C165 402 163 414 164 426C120 429 80 425 36 427C38 414 35 402 37 389" />
+                          <path pathLength="1" d="M58 408C70 402 78 413 90 407S112 412 124 407S136 410 142 408" />
+                          <path pathLength="1" d="M36 456C72 454 104 458 138 455V553M36 455V553M38 457 137 552M137 457 38 552" />
+                          <path pathLength="1" d="M156 456C192 454 226 458 260 455V553M157 455V553M158 457 259 552M259 457 158 552" />
+                          <path pathLength="1" d="M279 456C312 454 346 458 380 455V553M280 455V553M281 457 379 552M379 457 281 552" />
+                        </g>
+                        <g class="note" fill="none" stroke="#a5432f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-pencil>
+                          <path pathLength="1" d="M174 409C206 402 232 408 254 396M242 391 255 396 247 407" />
+                          <path pathLength="1" d="M276 388 272 404C274 409 280 406 283 401" /><path pathLength="1" d="M279 378V377.4" /><path pathLength="1" d="M314 374C304 368 299 378 297 390L292 416M287 390H308" />
+                        </g>
+                        <g data-tool><path d="M346 322 392 240 406 248 360 330 344 342Z" fill="#d9a441" /><path d="M346 322 360 330 344 342Z" fill="#f4e6c9" /><path d="M348.5 334 344 342 350.5 337.5Z" fill="#1e2b5c" /></g>
+                      </svg>
+                    )}
+                    {i === 1 && (
+                      <svg viewBox="0 0 416 552">
+                        <rect width="416" height="552" fill="#151f47" />
+                        <g class="code">{code.map((l) => <text x={l.x} y={l.y} class={l.c}>{l.t}</text>)}</g>
+                        <rect data-caret x="350" y="398" width="9" height="21" fill="#d9a441" />
+                      </svg>
+                    )}
+                    {i === 2 && (
+                      <svg viewBox="0 0 416 552">
+                        <rect width="416" height="552" fill="#fffbf3" />
+                        <rect width="416" height="222" fill="#a5432f" /><rect y="220" width="416" height="38" fill="#7d2f20" />
+                        <path d="M118 258V176C118 142 164 122 208 96C252 122 298 142 298 176V258Z" fill="#c9634a" />
+                        <circle cx="208" cy="164" r="39" fill="#f0d59b" />
+                        <path d="M182 256C164 232 168 206 188 192C191 184 190 178 189 170H228C226 178 227 186 231 192C250 207 254 234 236 256Z" fill="#fbf3e4" />
+                        <path d="M172 222H246M174 232H245" stroke="#1e2b5c" stroke-width="3" />
+                        <path d="M208 170C204 150 210 134 206 116M208 160C218 150 224 142 232 138M207 150C198 142 190 136 182 134" fill="none" stroke="#4c6a55" stroke-width="4" stroke-linecap="round" />
+                        <path d="M232 138C242 130 244 120 238 114C230 118 226 128 232 138ZM182 134C172 126 168 118 174 110C184 114 188 124 182 134ZM206 116C198 104 200 94 208 88C216 96 216 106 206 116Z" fill="#4c6a55" />
+                        <path d="M352 257C334 257 326 248 322 236H384C380 248 372 257 352 257Z" fill="#d9a441" />
+                        <text x="34" y="309" class="page-title">Good things for</text><text x="34" y="341" class="page-title">quiet rooms</text>
+                        <text x="36" y="367" class="page-text">Made in small batches.</text>
+                        <rect x="36" y="389" width="128" height="38" fill="#1e2b5c" /><text x="100" y="413" class="page-btn">Shop</text>
+                        <rect x="36" y="455" width="102" height="98" fill="#f0d59b" /><rect x="157" y="455" width="103" height="98" fill="#4c6a55" /><rect x="279" y="455" width="101" height="98" fill="#cdd3ea" />
+                        <path d="M79 474H95C95 484 97 488 101 492C113 502 112 526 98 538H76C62 526 61 502 73 492C77 488 79 484 79 474Z" fill="#1e2b5c" />
+                        <path d="M208.5 455V478M185 524V503C185 490 198 486 208.5 478C219 486 232 490 232 503V524Z" fill="#d9a441" stroke="#fbf3e4" />
+                        <path d="M294 498H366C366 520 350 534 343 536H317C310 534 294 520 294 498Z" fill="#a5432f" />
+                      </svg>
+                    )}
+                  </div>
+                  {i > 0 && <span class="wet"></span>}
+                </div>
+              </div>
+              <svg class="frame" viewBox="0 0 104 138">
+                <path d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138" /><circle cx="52" cy="-7" r="3.4" /><rect x="-5" y="137" width="114" height="5.5" rx="1.3" />
+              </svg>
+            </div>
+            <div class="text" data-step-text>
+              <h3>{s.title}</h3>
+              <p class="lead">{s.text}</p>
+              <dl>
+                {timelines.columns.map((c, n) => <div><dt>{c}</dt><dd>{s.times[n]}</dd></div>)}
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="track" aria-hidden="true">{steps.map(() => <i data-mark></i>)}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { position: relative; background: var(--color-indigo); color: var(--color-cream); }
+  /* A row of small arches where cream meets indigo, like a palace cornice. */
+  .arcade {
+    position: absolute; inset: -1px 0 auto; height: 30px; z-index: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'%3E%3Cpath fill='%23fbf3e4' d='M0 0H44V30H42V24C42 14 33 10 22 4C11 10 2 14 2 24V30H0Z'/%3E%3Cpath fill='none' stroke='%23d9a441' stroke-width='1' d='M2 30V24C2 14 11 10 22 4C33 10 42 14 42 24V30'/%3E%3C/svg%3E") 50% 0 / 44px 30px repeat-x;
+  }
+  .inner { padding-block: var(--space); }
+  .steps { display: grid; gap: 72px; margin-top: clamp(40px, 6vw, 80px); }
+  .art { position: relative; width: min(100%, 300px); aspect-ratio: 104 / 138; margin: 20px auto 32px; }
+  .glass { position: absolute; inset: 0; clip-path: url(#arch-clip); overflow: hidden; }
+  .sheet, .sheet-in { position: absolute; inset: 0; }
+  .sheet { overflow: hidden; }
+  .sheet-in svg { width: 100%; height: 100%; display: block; }
+  .wet { position: absolute; inset: 0 0 auto; height: 4px; background: var(--color-gold); }
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .frame path { fill: none; stroke: var(--color-gold); stroke-width: 2.6; stroke-linejoin: round; }
+  .frame circle, .frame rect { fill: var(--color-gold); }
+  .pencil { fill: none; stroke: #1e2b5c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .code text { font: 500 17px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .code .a { fill: #cdd3ea; } .code .b { fill: #f0d59b; } .code .c { fill: #e8a48f; }
+  .page-title { font: 500 32px var(--font-display); fill: #1e2b5c; letter-spacing: -0.6px; }
+  .page-text { font: 500 15px var(--font-sans); fill: #1e2b5c; }
+  .page-btn { font: 650 15px var(--font-sans); fill: #fbf3e4; text-anchor: middle; }
+
+  h3 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 5.2rem); line-height: 1; letter-spacing: -0.025em; }
+  .lead { margin-top: 0.7em; color: var(--color-mist); max-width: 30em; }
+  dl { margin-top: 1.4em; max-width: 30em; border-top: 1px solid rgb(217 164 65 / 0.5); }
+  dl div { display: flex; justify-content: space-between; gap: 16px; padding: 0.5em 0; border-bottom: 1px solid rgb(217 164 65 / 0.5); }
+  dt { color: var(--color-mist); }
+  dd { font-weight: 650; }
+  .track { display: none; }
+
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 80px); }
+  }
+
+  /* ---------- Pinned version ---------- */
+  :global(.motion) .process { height: 380vh; scroll-margin-top: calc(var(--bar) * -1); }
+  :global(.motion) .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  :global(.motion) .inner { position: relative; height: 100%; padding-block: 0; display: grid; grid-template-rows: auto 1fr; padding-top: calc(var(--bar) + 30px); padding-bottom: 20px; }
+  :global(.motion) .heading { font-size: clamp(1.55rem, 1rem + 2.6vw, 3rem); text-align: center; }
+  :global(.motion) .steps { display: grid; grid-template: 'art' auto 'text' 1fr / 1fr; gap: 0; margin: 0; min-height: 0; }
+  :global(.motion) .step { display: contents; }
+  :global(.motion) .art { grid-area: art; width: auto; height: min(45svh, 100vw); margin: 4svh auto 2.8svh; }
+  :global(.motion) .text { grid-area: text; width: 100%; max-width: 32em; margin-inline: auto; }
+  :global(.motion) .text h3 { font-size: clamp(2.2rem, 5.6svh, 3.2rem); }
+  :global(.motion) .text .lead { margin-top: 0.4em; font-size: 1rem; line-height: 1.45; }
+  :global(.motion) .text dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 0.9em; }
+  :global(.motion) .text dl div { display: block; padding: 0.45em 0.4em 0.45em 0; font-size: 0.875rem; line-height: 1.4; }
+  :global(.motion) .step:not(:first-child) .text { opacity: 0; visibility: hidden; }
+  :global(.motion) .step:not(:first-child) .sheet { transform: translateY(101%); }
+  :global(.motion) .step:not(:first-child) .sheet-in { transform: translateY(-101%); }
+  :global(.motion) .track { position: absolute; right: calc(var(--gutter) * 0.3); top: 50%; display: grid; gap: 14px; }
+  .track i { width: 9px; height: 9px; rotate: 45deg; border: 1.5px solid var(--color-gold); }
+  .track i:global(.on) { background: var(--color-gold); }
+
+  @media (min-width: 700px) and (min-height: 900px) {
+    :global(.motion) .text h3 { font-size: 4.4rem; }
+    :global(.motion) .text .lead { font-size: 1.3rem; }
+    :global(.motion) .text dl div { font-size: 1.05rem; }
+  }
+  @media (min-width: 900px), (min-width: 560px) and (orientation: landscape) {
+    :global(.motion) .inner { padding-top: calc(var(--bar) + 5svh); }
+    :global(.motion) .heading { text-align: left; width: 50%; }
+    :global(.motion) .steps { grid-template: 'text art' 1fr / 1fr 1fr; gap: 6vw; position: absolute; inset: var(--bar) var(--gutter) 0; }
+    :global(.motion) .art { align-self: center; height: min(70svh, 50vw); margin: 0 auto; translate: 0 10px; }
+    :global(.motion) .text { align-self: end; margin: 0; padding-bottom: 9svh; }
+    :global(.motion) .text h3 { font-size: clamp(2rem, min(13svh, 8.5vw), 7.5rem); }
+    :global(.motion) .text .lead { font-size: clamp(0.95rem, 2.4svh, 1.3rem); }
+    :global(.motion) .text dl div { font-size: clamp(0.85rem, 2svh, 1.05rem); }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    :global(.motion) .heading { font-size: 1.3rem; padding-left: 60px; }
+    :global(.motion) .inner { padding-top: calc(var(--bar) + 20px); }
+    :global(.motion) .text { padding-bottom: 3svh; }
+    :global(.motion) .text .lead { line-height: 1.35; }
+    :global(.motion) .text dl { margin-top: 0.4em; }
+  }
+</style>

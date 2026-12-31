@@ -1,0 +1,98 @@
+---
+/** Two arch-topped cards. One opens like a browser, the other like an envelope. */
+import { services } from '../config/content';
+const cards = [
+  { key: 'website', ...services.websites },
+  { key: 'emails', ...services.emails },
+];
+---
+<section class="services on-cream" id="services">
+  <div class="wrap">
+    <h2 class="heading" data-lines>If it lives on the web, or lands in the inbox, we make it</h2>
+    <div class="cards">
+      {cards.map((c) => (
+        <article class:list={['card', c.key, c.key === 'website' ? 'on-indigo' : 'on-cream']} data-tilt data-service={c.key}>
+          <svg class="cap" viewBox="0 0 520 410" aria-hidden="true">
+            <defs><clipPath id={`cap-${c.key}`}><path d="M18 410V272C18 138 134 78 260 22C386 78 502 138 502 272V410Z" /></clipPath></defs>
+            <path class="ground" d="M1 410V270C1 130 121 60 260 2C399 60 519 130 519 270V410" />
+            <g clip-path={`url(#cap-${c.key})`}>
+              {c.key === 'website' ? (
+                <Fragment>
+                  <circle cx="260" cy="200" r="118" fill="#35437c" />
+                  <g data-rise>
+                    <rect x="92" y="150" width="336" height="300" rx="8" fill="#fffbf3" />
+                    <path d="M92 158a8 8 0 0 1 8-8H420a8 8 0 0 1 8 8V176H92Z" fill="#d9a441" />
+                    <g fill="#1e2b5c"><circle cx="108" cy="163" r="4" /><circle cx="122" cy="163" r="4" /><circle cx="136" cy="163" r="4" /></g>
+                    <g data-page>
+                      <rect x="112" y="196" width="150" height="15" fill="#1e2b5c" /><rect x="112" y="219" width="112" height="15" fill="#1e2b5c" />
+                      <path d="M112 252H244M112 266H226" stroke="#cdd3ea" stroke-width="6" />
+                      <rect x="112" y="286" width="82" height="24" fill="#d9a441" />
+                      <path d="M288 310V246C288 222 316 212 348 194C380 212 408 222 408 246V310Z" fill="#a5432f" />
+                      <circle cx="348" cy="250" r="22" fill="#f0d59b" />
+                      <path d="M300 310C316 284 332 278 348 288S384 288 396 310Z" fill="#4c6a55" />
+                      <rect x="112" y="332" width="88" height="70" fill="#f4e6c9" /><rect x="216" y="332" width="88" height="70" fill="#cdd3ea" /><rect x="320" y="332" width="88" height="70" fill="#f0d59b" />
+                    </g>
+                  </g>
+                </Fragment>
+              ) : (
+                <Fragment>
+                  <circle cx="260" cy="176" r="132" fill="#e6c078" />
+                  <path d="M110 250 260 148 410 250V410H110Z" fill="#b98528" />
+                  <g data-letter>
+                    <rect x="146" y="128" width="228" height="270" fill="#fffbf3" />
+                    <rect x="146" y="128" width="228" height="8" fill="#1e2b5c" />
+                    <rect x="224" y="150" width="72" height="9" fill="#1e2b5c" />
+                    <rect x="164" y="172" width="192" height="80" fill="#a5432f" />
+                    <path d="M222 252V216C222 200 240 194 260 182C280 194 298 200 298 216V252Z" fill="#f0d59b" />
+                    <path d="M248 252C240 240 244 228 252 222V212H268V222C276 228 280 240 272 252Z" fill="#1e2b5c" />
+                    <rect x="194" y="264" width="132" height="10" fill="#1e2b5c" />
+                  </g>
+                  <path d="M110 250 260 344 410 250V410H110Z" fill="#d9a441" />
+                  <path d="M110 410 227 324.5M410 410 293 324.5" stroke="#b98528" stroke-width="3" />
+                  <path d="M110 250 260 344 410 250" fill="none" stroke="#fbf3e4" stroke-width="3" stroke-linejoin="round" />
+                </Fragment>
+              )}
+            </g>
+            <path class="edge" d="M1 410V270C1 130 121 60 260 2C399 60 519 130 519 270V410" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="body">
+            <h3>{c.title}</h3>
+            <p class="intro">{c.intro}</p>
+            <h4>What’s included</h4>
+            <ul>{c.includes.map((i) => <li>{i}</li>)}</ul>
+            <h4>Who it’s for</h4>
+            <p>{c.forWho}</p>
+            <a class:list={['btn', c.key === 'emails' && 'btn-indigo']} href="#contact" data-need={c.key} data-magnetic>{c.cta}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { padding-block: var(--space); position: relative; background: var(--color-cream); }
+  .heading { max-width: 15em; }
+  .cards { display: grid; gap: clamp(48px, 7vw, 96px); margin-top: clamp(48px, 7vw, 96px); }
+  .card { --line: var(--color-gold); position: relative; display: flex; flex-direction: column; max-width: 580px; width: 100%; }
+  .website { --bg: var(--color-indigo); --soft: var(--color-mist); --mark: var(--color-gold); color: var(--color-cream); }
+  .emails { --bg: var(--color-gold-light); --soft: var(--color-indigo); --mark: var(--color-indigo); }
+  .cap { display: block; width: 100%; margin-bottom: -1px; }
+  .ground { fill: var(--bg); }
+  .edge { fill: none; stroke: var(--line); stroke-width: 2px; }
+  .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 48px); background: var(--bg); border: 2px solid var(--line); border-top: 0; border-bottom-width: 8px; }
+  h3 { font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem); line-height: 1; letter-spacing: -0.02em; }
+  h4 { margin-top: 1.6em; font-weight: 700; }
+  .intro { margin-top: 0.8em; }
+  p, ul { color: var(--soft); }
+  ul { margin-top: 0.3em; }
+  li { position: relative; padding: 0.22em 0 0.22em 1.5em; }
+  li::before { content: ''; position: absolute; left: 2px; top: 0.86em; width: 7px; height: 7px; background: var(--mark); rotate: 45deg; }
+  .btn { margin-top: 2em; }
+  .body > p:last-of-type { margin-bottom: auto; }
+  @media (max-width: 799px) { .card { margin-inline: auto; } }
+  @media (min-width: 800px) {
+    .cards { grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 88px); }
+    .card { max-width: none; }
+  }
+</style>

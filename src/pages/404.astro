@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+// A fixed pattern of stars, so every build looks the same.
+const stars = Array.from({ length: 34 }, (_, i) => ({ x: 6 + ((i * 37.7) % 92), y: 14 + ((i * 23.3 + (i % 5) * 7) % 86), r: 0.35 + (i % 4) * 0.16 }));
+---
+<Base title="Page not found | Inkfold Works" description="This page does not exist." noindex>
+  <section class="lost on-indigo">
+    <div class="wrap grid">
+      <div class="copy">
+        <h1>This window opens onto nothing yet</h1>
+        <p class="lead">The page you wanted has moved or never existed.</p>
+        <div class="actions"><a class="btn" href="/" data-magnetic>Go to the home page</a><a class="btn btn-quiet" href="/#contact" data-magnetic>Contact us</a></div>
+      </div>
+      <svg class="view" viewBox="-6 -12 116 158" aria-hidden="true">
+        <defs><clipPath id="lost-clip"><path d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138Z" /></clipPath></defs>
+        <g clip-path="url(#lost-clip)">
+          <rect width="104" height="138" fill="#151f47" />
+          <g fill="#f0d59b">{stars.map((s, i) => <circle class:list={['star', `s${i % 3}`]} cx={s.x} cy={s.y} r={s.r} />)}</g>
+          <path d="M70 40A13 13 0 1 0 78 62A11 11 0 0 1 70 40Z" fill="#fbf3e4" />
+          <path d="M0 118C22 106 38 112 54 116S88 108 104 114V138H0Z" fill="#1e2b5c" /><path d="M0 128C30 120 62 130 104 122V138H0Z" fill="#35437c" />
+        </g>
+        <path d="M9 138V60C9 32 33 24 52 12C71 24 95 32 95 60V138" fill="none" stroke="#d9a441" stroke-width=".8" />
+        <path d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138" fill="none" stroke="#d9a441" stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="52" cy="-7" r="3.6" fill="#d9a441" /><rect x="-5" y="137" width="114" height="6" rx="1.4" fill="#d9a441" />
+      </svg>
+    </div>
+  </section>
+</Base>
+<style>
+  .lost { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--bar) + 48px) 64px; background: var(--color-indigo); color: var(--color-cream); }
+  .grid { display: grid; gap: 40px; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem); line-height: 0.98; letter-spacing: -0.03em; }
+  .lead { margin-top: 1em; color: var(--color-mist); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+  .view { width: min(72vw, 46svh); margin-inline: auto; }
+  :global(.motion) .star { animation: twinkle 4s ease-in-out infinite alternate; }
+  :global(.motion) .s1 { animation-delay: -1.4s; } :global(.motion) .s2 { animation-delay: -2.7s; }
+  @keyframes twinkle { from { opacity: 0.35; } }
+  @media (min-width: 800px) { .grid { grid-template-columns: 1.2fr 1fr; } .view { width: min(100%, 62svh); } }
+</style>

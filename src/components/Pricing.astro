@@ -1,0 +1,76 @@
+---
+/** Prices come from src/config/pricing.ts. Nothing here needs editing. */
+import { websites, emails, money, type Plan } from '../config/pricing';
+const groups: { key: string; title: string; plans: Plan[]; moreTitle: string; more: Plan[]; cta: string }[] = [
+  { key: 'website', title: 'Websites', plans: websites.plans, moreTitle: 'Monthly care', more: websites.care, cta: 'Start a website' },
+  { key: 'emails', title: 'Email templates', plans: emails.plans, moreTitle: 'Monthly templates', more: [emails.retainer], cta: 'Get email templates' },
+];
+---
+<section class="pricing on-cream" id="pricing">
+  <div class="wrap">
+    <h2 class="heading" data-lines>If you like to know the cost first</h2>
+    <div class="groups">
+      {groups.map((g, i) => (
+        <Fragment>
+          {i > 0 && <div class="split" aria-hidden="true"><i></i></div>}
+          <div class="group">
+            <h3>{g.title}</h3>
+            <ul class="plans">
+              {g.plans.map((p) => (
+                <li>
+                  <div class="row"><h4>{p.name}</h4><p class="price">{money(p.price)}{p.note && <span aria-hidden="true">*</span>}</p></div>
+                  <p>{p.summary}</p>
+                  {p.note && <p class="note"><span aria-hidden="true">* </span>{p.note}</p>}
+                  {p.includes.length > 0 && <ul class="inc">{p.includes.map((x) => <li>{x}</li>)}</ul>}
+                </li>
+              ))}
+            </ul>
+            <h4 class="more-title">{g.moreTitle}</h4>
+            <ul class="plans small">
+              {g.more.map((p) => (
+                <li>
+                  <div class="row"><h5>{p.name}</h5><p class="price">{money(p.price)} <span>{p.per}</span></p></div>
+                  <p>{p.summary}</p>
+                </li>
+              ))}
+            </ul>
+            <a class="btn btn-indigo" href="#contact" data-need={g.key} data-magnetic>{g.cta}</a>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing { padding-block: var(--space); background: var(--color-cream); }
+  .groups { display: grid; gap: 56px; margin-top: clamp(48px, 6vw, 88px); }
+  .group { display: flex; flex-direction: column; align-items: flex-start; }
+  h3 { font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+  .price span[aria-hidden] { font-size: 0.6em; vertical-align: 0.45em; color: var(--color-gold-deep); }
+  .note { margin-top: 0.2em; color: var(--color-gold-deep); font-weight: 600; }
+  .plans { width: 100%; margin-top: 1.5rem; }
+  .plans > li { padding-block: 1.35rem; border-top: 1px solid var(--color-gold); }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .row h4 { font-size: 1.2rem; font-weight: 700; }
+  .row h5 { font-weight: 700; }
+  .price { font-size: clamp(1.9rem, 1.45rem + 1.7vw, 2.9rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+  .price span { font-size: 1rem; letter-spacing: 0; }
+  .small .price { font-size: 1.5rem; font-weight: 600; }
+  .row + p { margin-top: 0.4rem; max-width: 34em; }
+  .inc { display: flex; flex-wrap: wrap; gap: 0.2em 1.4em; margin-top: 0.7rem; }
+  .inc li { position: relative; padding-left: 1.2em; }
+  .inc li::before { content: ''; position: absolute; left: 1px; top: 0.68em; width: 6px; height: 6px; rotate: 45deg; background: var(--color-gold-deep); }
+  .more-title { margin-top: 1.6rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 450; letter-spacing: -0.01em; }
+  .small { margin-top: 0.8rem; }
+  .small > li { padding-block: 0.95rem; }
+  .btn { margin-top: 1.6rem; }
+  .split { position: relative; height: 1px; background: var(--color-gold); }
+  .split i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; rotate: 45deg; background: var(--color-gold); box-shadow: 0 0 0 9px var(--color-cream); }
+  @media (min-width: 900px) {
+    .groups { grid-template-columns: 1fr 1px 1fr; gap: clamp(36px, 5vw, 80px); }
+    .split { height: auto; width: 1px; }
+    .btn { margin-top: auto; }
+    .small { margin-bottom: 1.6rem; }
+  }
+</style>

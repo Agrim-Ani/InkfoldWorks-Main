@@ -1,0 +1,105 @@
+---
+/**
+ * Hero. The indigo wall is one layer with an arch-shaped hole in it.
+ * Scrolling moves the "camera" towards the hole: the wall (with the headline
+ * on it) grows past the edges of the screen and leaves us in the room beyond,
+ * where the website becomes an email. Only transform and opacity change.
+ *
+ * Without motion the same markup is a single, still hero.
+ */
+import HeroMock from './HeroMock.astro';
+---
+<section class="hero" id="top" data-hero aria-label="Introduction">
+  <div class="stage" data-stage>
+    <div class="beyond" data-beyond>
+      <div class="slot">
+        <div class="sun" data-sun></div>
+        <div class="mock-pos" data-mock-pos><HeroMock /></div>
+      </div>
+      <p class="caption" data-caption-web aria-hidden="true">Your website brings them in.</p>
+      <p class="caption" data-caption-mail aria-hidden="true">Your emails bring them back.</p>
+    </div>
+
+    <div class="wall on-indigo" data-wall>
+      <div class="slot" data-slot>
+        <svg class="wall-svg" viewBox="0 0 104 138" aria-hidden="true">
+          <path fill="#1e2b5c" fill-rule="evenodd" d="M-600-520H704V500H-600ZM0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138Z" />
+          <path fill="url(#jaali)" opacity=".2" fill-rule="evenodd" d="M-600-520H704V500H-600ZM-6 146V52C-6 20 22 4 52-14C82 4 110 20 110 52V146Z" />
+          <path d="M9 138V60C9 32 33 24 52 12C71 24 95 32 95 60V138" fill="none" stroke="#d9a441" stroke-width=".8" />
+          <path d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138Z" fill="none" stroke="#d9a441" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="52" cy="-7" r="3.6" fill="#d9a441" />
+          <rect x="-5" y="137" width="114" height="6" rx="1.4" fill="#d9a441" />
+        </svg>
+      </div>
+      <div class="wrap copy-wrap">
+        <div class="copy">
+          <h1>Every great business starts with an <span class="the-if">if</span></h1>
+          <p class="lead">We craft that idea into custom websites for growing businesses, and <span class="whole">hand-coded</span> email templates for online stores.</p>
+          <div class="actions">
+            <a class="btn" href="#contact" data-need="website" data-magnetic>Start a website</a>
+            <a class="btn btn-quiet" href="#contact" data-need="emails" data-magnetic>Get email templates</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; background: var(--color-cream); }
+  .stage {
+    position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--color-cream);
+    /* Phone sizes. --mock is one em of the demo; --s is how small it starts. */
+    --slot-h: min(43svh, 112vw);
+    --mock: calc(min(62svh, 130vw) / 52);
+    --s: 0.56;
+  }
+  @media (max-height: 700px) { .stage { --slot-h: min(39svh, 112vw); } }
+  :global(.motion) .hero { height: 300vh; }
+  :global(.motion) .stage { position: sticky; top: 0; height: 100vh; }
+
+  .beyond, .wall { position: absolute; inset: 0; }
+  .wall { will-change: transform; color: var(--color-cream); }
+  .slot { position: absolute; left: 50%; top: calc(100svh - var(--slot-h) - 18px); height: var(--slot-h); aspect-ratio: 104 / 138; translate: -50% 0; }
+  @media (max-height: 560px) { .slot { top: calc(560px - var(--slot-h) - 18px); } }
+  .wall-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+  .mock-pos { position: absolute; left: 50%; top: 66%; width: 0; height: 0; font-size: var(--mock); transform: scale(var(--s)); will-change: transform; }
+  .mock-pos > :global(.mock) { translate: -50% -50%; }
+  .sun { position: absolute; left: 50%; top: 50%; width: calc(var(--slot-h) * 2); aspect-ratio: 1; margin: calc(var(--slot-h) * -1); border-radius: 50%; background: var(--color-gold-light); opacity: 0.6; transform: scale(0.3); will-change: transform; }
+
+  .caption { position: absolute; inset: auto 0 calc(7svh - 1.2rem); text-align: center; font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1.6vw, 2.1rem); letter-spacing: -0.015em; opacity: 0; }
+
+  .copy-wrap { position: relative; height: 100%; }
+  .copy { padding-top: calc(var(--bar) + clamp(24px, 5svh, 56px)); max-width: 40rem; margin-inline: auto; text-align: center; }
+  h1 { font-size: clamp(2.3rem, min(11.4vw, 6.4svh), 4.6rem); line-height: 0.98; letter-spacing: -0.03em; }
+  /* The soft indigo backing quiets the lattice behind small text. */
+  .lead { margin-top: clamp(12px, 2svh, 24px); color: var(--color-mist); background: var(--color-indigo); box-shadow: 0 0 18px 10px var(--color-indigo); font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem); line-height: 1.45; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: clamp(14px, 2.6svh, 32px); }
+  .whole { white-space: nowrap; }
+  .actions .btn { flex: 1 1 auto; padding-inline: 0.7rem; font-size: 0.9375rem; }
+  @media (min-width: 480px) { .actions .btn { flex: 0 0 auto; padding-inline: 1.6rem; font-size: 1rem; } }
+
+  @media (min-width: 700px) {
+    .stage { --mock: calc(min(70svh, 58vw) / 60); --slot-h: min(52svh, 62vw); --s: 0.44; }
+    :global(.motion) .hero { height: 360vh; }
+  }
+  /* Two columns: laptops, and any phone or tablet held sideways. */
+  @media (min-width: 960px), (min-width: 560px) and (orientation: landscape) {
+    .stage { --slot-h: min(66svh, 47vw); --s: 0.42; min-height: 0; }
+    .slot { left: 73.5%; top: calc(50% + var(--bar) / 2 + 1svh); translate: -50% -50%; }
+    :global(.motion) .slot { top: calc(50svh + var(--bar) / 2 + 1svh); }
+    .copy-wrap { display: grid; align-items: center; }
+    .copy { max-width: none; width: min(54%, 50rem); margin: 0; padding-top: var(--bar); text-align: left; }
+    h1 { font-size: clamp(1.9rem, min(6.5vw, 13svh), 7rem); }
+    .lead { max-width: 33rem; font-size: clamp(0.95rem, min(1.45vw, 4svh), 1.35rem); }
+    .actions { justify-content: flex-start; }
+    .actions .btn { flex: 0 0 auto; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .stage { --mock: calc(min(60svh, 58vw) / 60); --s: 0.49; }
+  }
+  @media (min-width: 560px) and (max-width: 959px) and (orientation: landscape) {
+    .actions .btn { padding-inline: 1.1rem; font-size: 0.95rem; min-height: 46px; }
+  }
+</style>

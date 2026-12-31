@@ -1,0 +1,44 @@
+---
+/** <details> gives a keyboard- and screen-reader-friendly accordion by itself. */
+import { questions } from '../config/content';
+import { site } from '../config/site';
+---
+<section class="questions on-cream" id="questions">
+  <div class="wrap grid">
+    <div class="side">
+      <h2 class="heading" data-lines>If you’re wondering</h2>
+      <p class="lead">Something else on your mind? <a href={`mailto:${site.email}`}>Email us</a> and ask.</p>
+    </div>
+    <div class="list">
+      {questions.map((x) => (
+        <details>
+          <summary><h3>{x.q}</h3><span class="sign" aria-hidden="true"></span></summary>
+          <div class="answer"><p>{x.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .questions { padding-block: 0 var(--space); background: var(--color-cream); }
+  .grid { display: grid; gap: 40px; }
+  .side .lead { margin-top: 1em; max-width: 22em; }
+  .side a { text-decoration: underline var(--color-gold) 2px; text-underline-offset: 5px; font-weight: 600; }
+  details { border-top: 1px solid var(--color-gold); }
+  details:last-child { border-bottom: 1px solid var(--color-gold); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding-block: 14px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.85rem); font-weight: 450; line-height: 1.15; letter-spacing: -0.015em; }
+  /* A diamond that opens into a line */
+  .sign { flex: none; width: 13px; height: 13px; margin-right: 6px; rotate: 45deg; border: 2px solid var(--color-gold-deep); transition: transform 0.35s var(--ease-ink); }
+  summary:hover .sign { background: var(--color-gold); }
+  details[open] .sign { background: var(--color-gold); transform: scale(1.25) rotate(90deg); }
+  .answer { padding: 0 48px 28px 0; max-width: 40em; }
+  :global(.motion) details[open] .answer { animation: open 0.45s var(--ease-ink); }
+  @keyframes open { from { opacity: 0; transform: translateY(-10px); } }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 5fr 7fr; gap: 6vw; }
+    .side { position: sticky; top: calc(var(--bar) + 60px); align-self: start; }
+  }
+</style>

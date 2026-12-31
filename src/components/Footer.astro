@@ -1,0 +1,52 @@
+---
+import Badge from './Badge.astro';
+import { nav, site } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="on-indigo">
+  <!-- One lotus, opening along the gold thread -->
+  <svg class="lotus" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M-400 78H470C510 78 530 66 548 78M1600 78H730C690 78 670 66 652 78" />
+    <path d="M600 14C580 36 578 58 600 80C622 58 620 36 600 14ZM572 80C552 66 548 44 556 24C576 34 586 46 588 62M628 80C648 66 652 44 644 24C624 34 614 46 612 62M572 80C546 80 528 68 520 46C536 44 546 46 553 52M628 80C654 80 672 68 680 46C664 44 654 46 647 52M572 80H628" />
+    <path d="M600 40V66" />
+    <path d="M600 0 604 5 600 10 596 5Z" fill="#d9a441" stroke="none" />
+  </svg>
+  <div class="wrap grid">
+    <Badge class="big spin" />
+    <div class="words">
+      <p class="line">{site.lines.idea}</p>
+      <p>{site.lines.studio}</p>
+      <p>{site.lines.craft}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <ul>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.instagram.profile}>Instagram {site.instagram.handle}</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap end"><p>© <span data-year>{year}</span> {site.name}</p><p>{site.lines.steps}</p></div>
+  <script is:inline>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+</footer>
+
+<style>
+  footer { background: var(--color-indigo-deep); color: var(--color-cream); overflow: hidden; }
+  .lotus { display: block; width: 100%; height: 90px; margin-top: 40px; }
+  .grid { display: grid; gap: 44px; padding-block: 56px 48px; justify-items: start; }
+  footer :global(.big) { width: min(58vw, 240px); }
+  footer :global(.big .b-ring circle:first-child) { fill: var(--color-indigo); }
+  .words p { color: var(--color-mist); }
+  .words .line { max-width: 9em; margin-bottom: 0.6em; font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); line-height: 1.02; letter-spacing: -0.025em; color: var(--color-cream); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px clamp(32px, 5vw, 72px); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline 1.5px transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
+  nav a:hover { text-decoration-color: var(--color-gold); }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 20px 28px; color: var(--color-mist); font-size: 0.95rem; }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: auto 1fr auto; align-items: center; gap: 5vw; }
+  }
+</style>

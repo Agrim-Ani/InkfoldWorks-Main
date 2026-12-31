@@ -1,0 +1,121 @@
+---
+/**
+ * First-visit intro: the badge assembles itself in about two seconds.
+ * Pure CSS keyframes, so it starts straight away without waiting for GSAP.
+ * The hero is already painted underneath, so nothing is held back.
+ * Shown only when the head script adds .intro to <html>.
+ */
+---
+<div class="intro-screen on-indigo" data-intro>
+  <span class="badge intro-badge" aria-hidden="true">
+    <svg class="i-ring" viewBox="0 0 320 320">
+      <circle cx="160" cy="160" r="150" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="0.1 7" stroke-linecap="round" />
+      <use href="#logo-ring" />
+    </svg>
+    <svg viewBox="0 0 320 320">
+      <defs>
+        <mask id="ink-i" maskUnits="userSpaceOnUse" x="140" y="175" width="30" height="50">
+          <path class="i-ink i-ink-1" pathLength="1" d="M147 192.6H153.6C152.5 199 151 208 150 214.4L159 213.6" />
+        </mask>
+        <mask id="ink-f" maskUnits="userSpaceOnUse" x="155" y="175" width="30" height="56">
+          <path class="i-ink i-ink-2" pathLength="1" d="M181 182.5C176 179.5 171 181 169.6 188L162.4 228" />
+          <path class="i-ink i-ink-3" pathLength="1" d="M160 193H178" />
+        </mask>
+      </defs>
+      <g class="i-bands" fill="none" stroke="#d9a441">
+        <circle cx="160" cy="160" r="110" stroke-width="3" />
+        <circle cx="160" cy="160" r="104" stroke-width="1" />
+      </g>
+      <path class="i-fill" d="M108 232V148C108 120 132 106 160 94C188 106 212 120 212 148V232Z" fill="#fbf3e4" />
+      <path class="i-draw" pathLength="1" d="M160 234H108V148C108 120 132 106 160 94" />
+      <path class="i-draw" pathLength="1" d="M160 234H212V148C212 120 188 106 160 94" />
+      <path class="i-draw i-thin" pathLength="1" d="M117 232V154C117 126 141 118 160 106C179 118 203 126 203 154V232" />
+      <circle class="i-pop i-finial" cx="160" cy="84" r="6" fill="#d9a441" />
+      <rect class="i-sill" x="104" y="232" width="112" height="8" rx="2" fill="#d9a441" />
+      <circle class="i-pop i-d1" cx="146" cy="154" r="3.6" fill="#d9a441" />
+      <circle class="i-pop i-d2" cx="160" cy="154" r="3.6" fill="#d9a441" />
+      <circle class="i-pop i-d3" cx="174" cy="154" r="3.6" fill="#d9a441" />
+      <path class="i-line" d="M121 164H199" stroke="#1e2b5c" stroke-width="1.6" />
+      <g mask="url(#ink-i)"><use href="#logo-if" /></g>
+      <circle class="i-pop i-tittle" cx="155.8" cy="184.6" r="2.7" fill="#1e2b5c" />
+      <g mask="url(#ink-f)"><use href="#logo-if" /></g>
+      <path class="i-flap" d="M138 222 160 231 182 222" fill="none" stroke="#d9a441" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
+  <button type="button" class="intro-skip" data-intro-skip>Skip intro</button>
+</div>
+
+<style>
+  .intro-screen { display: none; }
+  :global(html.intro) .intro-screen {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 90;
+    background: var(--color-indigo);
+  }
+  .intro-badge { width: min(74vw, 54vh, 460px); }
+  .intro-skip {
+    position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+    min-height: 48px; padding: 0 24px; color: var(--color-mist); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 6px;
+  }
+
+  /* Timings are absolute, all within 2 seconds. The hand-off adds about 0.4 s. */
+  .i-draw, .i-ink { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .i-draw { stroke: #d9a441; stroke-width: 4; stroke-linejoin: round; }
+  .i-thin { stroke-width: 1.2; animation-delay: 0.25s; }
+  .i-ink { stroke: #fff; stroke-width: 9; stroke-dasharray: 1 2; }
+  .i-ink-1 { animation-duration: 0.26s; animation-delay: 1s; animation-timing-function: linear; }
+  .i-ink-2 { animation-duration: 0.34s; animation-delay: 1.24s; animation-timing-function: ease-in-out; }
+  .i-ink-3 { stroke-width: 4; animation-duration: 0.14s; animation-delay: 1.52s; }
+  .i-fill { animation: fade 0.4s 0.45s both; }
+  .i-bands { transform-origin: 160px 160px; animation: settle 0.7s 0.15s var(--ease-ink) both; }
+  .i-pop { transform-box: fill-box; transform-origin: center; animation: pop 0.32s cubic-bezier(0.3, 1.7, 0.5, 1) both; }
+  .i-finial { animation-delay: 0.6s; }
+  .i-d1 { animation-delay: 0.7s; }
+  .i-d2 { animation-delay: 0.8s; }
+  .i-d3 { animation-delay: 0.9s; }
+  .i-tittle { animation-delay: 1.62s; animation-duration: 0.2s; }
+  .i-sill, .i-line { transform-box: fill-box; transform-origin: center; animation: widen 0.45s var(--ease-ink) both; }
+  .i-sill { animation-delay: 0.5s; }
+  .i-line { animation-delay: 0.85s; }
+  .i-flap { transform-origin: 160px 222px; animation: fold 0.4s 1.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  .i-ring { transform-origin: center; animation: turn 1.5s 0.5s var(--ease-ink) both; }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes settle { from { opacity: 0; transform: scale(0.9); } }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes widen { from { transform: scaleX(0); } }
+  @keyframes fold { from { opacity: 0; transform: scaleY(-1); } 30% { opacity: 1; } }
+  @keyframes turn { from { opacity: 0; transform: rotate(-110deg); } }
+</style>
+
+<script is:inline>
+  (() => {
+    const html = document.documentElement;
+    if (!html.classList.contains('intro')) return;
+    const screen = document.querySelector('[data-intro]');
+    const badge = screen.querySelector('.intro-badge');
+    try { localStorage.setItem('inkfold-intro', 'seen'); } catch {}
+    let done = false;
+    const events = ['keydown', 'wheel', 'touchmove'];
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      events.forEach((e) => removeEventListener(e, finish));
+      // The badge flies to its place in the header while the screen fades.
+      const from = badge.getBoundingClientRect();
+      const home = document.querySelector('[data-home-badge]')?.getBoundingClientRect();
+      const opts = { duration: 420, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' };
+      if (home) {
+        const x = home.left + home.width / 2 - (from.left + from.width / 2);
+        const y = home.top + home.height / 2 - (from.top + from.height / 2);
+        badge.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${home.width / from.width})`] }, opts);
+      }
+      screen.animate({ opacity: [1, 1, 0] }, opts).onfinish = () => { html.classList.remove('intro'); screen.remove(); };
+    };
+    const timer = setTimeout(finish, 2040);
+    screen.querySelector('[data-intro-skip]').addEventListener('click', finish);
+    events.forEach((e) => addEventListener(e, finish, { passive: true }));
+  })();
+</script>

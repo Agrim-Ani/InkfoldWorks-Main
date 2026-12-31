@@ -1,0 +1,139 @@
+---
+/**
+ * The form is delivered by Web3Forms once PUBLIC_FORM_ACCESS_KEY is set (see
+ * .env.example). To use another service, set PUBLIC_FORM_ENDPOINT as well.
+ * It works as a plain HTML form too; scripts/contact.ts adds inline messages.
+ */
+import { site } from '../config/site';
+import { websites, emails, money } from '../config/pricing';
+const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || (accessKey ? 'https://api.web3forms.com/submit' : '');
+// Each service has its own name for the trap field it filters on.
+const formspree = endpoint.includes('formspree');
+const trap = formspree ? ({ name: '_gotcha', type: 'text' } as const) : ({ name: 'botcheck', type: 'checkbox' } as const);
+const budget = {
+  website: [...websites.plans, ...websites.care].map((p) => `${p.name}, ${money(p.price)}${p.per ? ` ${p.per}` : ''}`),
+  emails: [...emails.plans, emails.retainer].map((p) => `${p.name}, ${money(p.price)}${p.per ? ` ${p.per}` : ''}`),
+};
+const needs = [['website', 'A website'], ['emails', 'Email templates'], ['both', 'Both'], ['unsure', 'Not sure yet']];
+---
+<section class="contact on-indigo" id="contact">
+  <div class="arcade" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div class="side">
+      <h2 class="heading" data-lines>So, what’s your <span class="the-if">if</span>?</h2>
+      <p class="lead">Tell us in a few lines. A rough idea is enough.</p>
+      <div class="ways">
+        <a class="btn btn-quiet" href={site.instagram.message} data-magnetic>Message us on Instagram</a>
+        <a class="btn btn-quiet" href={`mailto:${site.email}`} data-magnetic>Email {site.email}</a>
+      </div>
+    </div>
+
+    <div class="panel on-cream">
+      <svg class="cap" viewBox="0 0 640 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 121V112C0 60 160 40 320 1C480 40 640 60 640 112V121Z" /><path class="edge" d="M1 120V112C1 60 160 40 320 1C480 40 639 60 639 112V120" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="panel-body">
+        <form action={endpoint || undefined} method="post" data-form data-endpoint={endpoint} data-email={site.email}>
+          {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+          <input type="hidden" name="subject" value="New enquiry from inkfoldworks.com" />
+          <input type="hidden" name="from_name" value="Inkfold Works website" />
+          <!-- Trap for spam bots. People never see it. -->
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input type={trap.type} name={trap.name} tabindex="-1" autocomplete="off" data-trap /></label></div>
+
+          <div class="two">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" data-message="Enter your name." /><p class="error" id="f-name-error"></p></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" data-message="Enter an email address we can reply to, like name@example.com." /><p class="error" id="f-email-error"></p></div>
+          </div>
+
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="chips">
+              {needs.map(([v, t]) => <label class="chip"><input type="radio" name="need" value={v} checked={v === 'website'} /><span>{t}</span></label>)}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-budget">Budget</label>
+            <select id="f-budget" name="budget" data-budget>
+              <option value="Not decided">Not decided yet</option>
+              <optgroup label="Websites" data-for="website">{budget.website.map((b) => <option>{b}</option>)}</optgroup>
+              <optgroup label="Email templates" data-for="emails">{budget.emails.map((b) => <option>{b}</option>)}</optgroup>
+              <option>Something bigger</option>
+            </select>
+          </div>
+
+          <div class="field"><label for="f-message">Your message</label><textarea id="f-message" name="message" rows="5" required maxlength="4000" data-message="Tell us a little about what you want to make."></textarea><p class="error" id="f-message-error"></p></div>
+
+          <div class="send">
+            <button class="btn btn-indigo" type="submit" data-send data-magnetic>Send message</button>
+            <p class="small">We use your details only to reply. <a href="/privacy">Privacy</a></p>
+          </div>
+          <div class="failed" role="alert" data-failed hidden></div>
+        </form>
+        <div class="done" data-done tabindex="-1" hidden>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M4 8H116V86H4Z" fill="#d9a441" /><path d="M4 8 60 52 116 8" fill="none" stroke="#1e2b5c" stroke-width="3" stroke-linejoin="round" /></svg>
+          <h3>Message sent</h3>
+          <p>Thank you, <span data-done-name></span>. We will reply to <strong data-done-email></strong>.</p>
+          <button class="text-link" type="button" data-again>Send another message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { position: relative; padding-block: calc(var(--space) + 20px) var(--space); background: var(--color-indigo); color: var(--color-cream); }
+  .arcade {
+    position: absolute; inset: -1px 0 auto; height: 30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'%3E%3Cpath fill='%23fbf3e4' d='M0 0H44V30H42V24C42 14 33 10 22 4C11 10 2 14 2 24V30H0Z'/%3E%3Cpath fill='none' stroke='%23d9a441' stroke-width='1' d='M2 30V24C2 14 11 10 22 4C33 10 42 14 42 24V30'/%3E%3C/svg%3E") 50% 0 / 44px 30px repeat-x;
+  }
+  .grid { display: grid; gap: 48px; }
+  .side .lead { margin-top: 1em; color: var(--color-mist); }
+  .ways { display: grid; gap: 12px; justify-items: start; margin-top: 2rem; }
+  .ways .btn { overflow-wrap: anywhere; }
+
+  .panel { color: var(--color-indigo); min-width: 0; }
+  .cap { display: block; width: 100%; height: clamp(64px, 11vw, 120px); margin-bottom: -1px; fill: var(--color-cream); }
+  .edge { fill: none; stroke: var(--color-gold); stroke-width: 2px; }
+  .panel-body { padding: 8px clamp(20px, 4vw, 52px) clamp(28px, 4vw, 52px); background: var(--color-cream); border: 2px solid var(--color-gold); border-top: 0; border-bottom-width: 8px; }
+  form { display: grid; gap: 24px; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .two { display: grid; gap: 24px; }
+  .field { min-width: 0; }
+  label, legend { font-weight: 650; }
+  .field > input, select, textarea {
+    display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 12px 14px; font: inherit; font-weight: 500; line-height: 1.4;
+    color: var(--color-indigo); background: var(--color-paper); border: 1.5px solid #6f7aa6; border-radius: 0;
+  }
+  textarea { resize: vertical; min-height: 132px; }
+  .field > :is(input, textarea)[aria-invalid='true'] { border-color: #9c2f1c; border-width: 2px; }
+  .error { color: #8f2a18; font-weight: 600; font-size: 0.95rem; }
+  .error:not(:empty) { margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+  .chip span { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: var(--color-paper); border: 1.5px solid #6f7aa6; }
+  .chip span::before { content: ''; width: 10px; height: 10px; rotate: 45deg; border: 1.5px solid currentColor; }
+  .chip input:checked + span { background: var(--color-indigo); color: var(--color-cream); border-color: var(--color-indigo); }
+  .chip input:checked + span::before { background: var(--color-gold); border-color: var(--color-gold); }
+  .chip input:focus-visible + span { outline: 3px solid var(--color-indigo); outline-offset: 4px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .small { font-size: 0.95rem; }
+  .small a { display: inline-block; padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
+  .btn[aria-disabled='true'] { opacity: 0.7; }
+  .failed { padding: 16px 18px; border-left: 5px solid #9c2f1c; background: var(--color-paper); }
+  .failed :global(a) { font-weight: 650; text-decoration: underline; }
+  .done { padding-block: 24px; outline-offset: 12px; }
+  .done[hidden] { display: none; }
+  .done svg { width: 104px; }
+  .done h3 { margin-top: 24px; font-size: clamp(2rem, 1.6rem + 2vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+  .done p { margin: 0.8em 0; overflow-wrap: anywhere; }
+  .done button { cursor: pointer; }
+
+  @media (min-width: 620px) { .two { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: 5fr 7fr; gap: 6vw; }
+    .side { padding-top: 90px; }
+  }
+</style>

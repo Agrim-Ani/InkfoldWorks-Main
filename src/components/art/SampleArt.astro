@@ -1,0 +1,89 @@
+---
+/** Original sample designs for the Work section. Each is 400 x 664. */
+import type { SampleName } from '../../config/projects';
+interface Props { name: SampleName; label: string }
+const { name, label } = Astro.props;
+---
+<svg viewBox="0 0 400 664" role="img" aria-label={label}>
+  {name === 'bakery' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#f7d7cb" />
+      <circle cx="200" cy="190" r="92" fill="#c8322b" />
+      <text x="200" y="182" class="d" font-size="46" fill="#fff4ea" text-anchor="middle">Warm by</text>
+      <text x="200" y="226" class="d" font-size="46" fill="#fff4ea" text-anchor="middle">seven</text>
+      <rect y="372" width="400" height="12" fill="#c8322b" />
+      <g fill="#d98a3d"><path d="M36 372C24 318 64 296 100 296S176 318 164 372Z" /><path d="M176 372V316C176 292 256 292 256 316V372Z" /><path d="M268 372C262 336 290 322 318 322S378 336 372 372Z" /></g>
+      <g fill="none" stroke="#f7d7cb" stroke-width="6" stroke-linecap="round"><path d="M72 322 88 344M98 316 114 338M124 320 138 342M192 318H240M296 344 308 332M318 344 330 332M340 346 350 336" /></g>
+      <g fill="#c8322b"><rect x="36" y="420" width="156" height="160" /><rect x="208" y="420" width="156" height="160" fill="#fff4ea" /></g>
+      <path d="M72 540C62 500 90 478 114 478S166 500 156 540Z" fill="#f7d7cb" /><path d="M246 540C246 500 262 484 286 484S326 500 326 540Z" fill="#d98a3d" /><path d="M262 506H310M256 522H316" stroke="#fff4ea" stroke-width="5" />
+      <rect x="36" y="596" width="110" height="9" fill="#c8322b" /><rect x="208" y="596" width="90" height="9" fill="#c8322b" />
+      <rect x="36" y="634" width="328" height="30" fill="#c8322b" />
+    </Fragment>
+  )}
+  {name === 'skincare' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#dfe5d8" />
+      <path d="M0 0H400V330C330 372 260 292 190 330S60 366 0 326Z" fill="#9db098" />
+      <circle cx="262" cy="190" r="62" fill="#f3efe4" />
+      <path d="M180 100H220V134H180ZM172 134H228V150H172Z" fill="#33463c" /><path d="M160 168C160 158 168 150 178 150H222C232 150 240 158 240 168V318H160Z" fill="#c07a4f" /><rect x="172" y="206" width="56" height="78" fill="#f3efe4" /><path d="M200 222C216 240 214 262 200 268C186 262 184 240 200 222Z" fill="#33463c" />
+      <text x="200" y="412" class="d" font-size="42" fill="#33463c" text-anchor="middle">Glad you’re here</text>
+      <text x="200" y="444" class="s" font-size="15" fill="#33463c" text-anchor="middle">Start with two drops, morning and night.</text>
+      <rect x="128" y="468" width="144" height="42" fill="#33463c" /><text x="200" y="494" class="b" font-size="15" fill="#f3efe4" text-anchor="middle">Find your set</text>
+      <rect x="32" y="544" width="160" height="120" fill="#f3efe4" /><rect x="208" y="544" width="160" height="120" fill="#c07a4f" />
+      <circle cx="112" cy="610" r="34" fill="#9db098" /><path d="M252 664V612C252 596 324 596 324 612V664Z" fill="#dfe5d8" />
+    </Fragment>
+  )}
+  {name === 'architect' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#e9e7e1" />
+      <path d="M0 0H400V396H0Z" fill="#3d5a6c" />
+      <g fill="none" stroke="#e9e7e1" stroke-width="2"><path d="M120 396V170L200 122L280 170V396M200 122V396M120 210H280M120 250H280M120 290H280M120 330H280M120 366H280M146 154V396M173 138V396M227 138V396M254 154V396" /><path d="M60 396V284H120M280 260H346V396M60 320H120M60 356H120M280 296H346M280 332H346M280 366H346M313 260V396M90 284V396" /></g>
+      <circle cx="306" cy="150" r="26" fill="#eab54c" />
+      <path d="M200 122 280 170V210H200Z" fill="#eab54c" />
+      <text x="32" y="452" class="d" font-size="42" fill="#22313b">Rooms with</text><text x="32" y="494" class="d" font-size="42" fill="#22313b">weather in them</text>
+      <path d="M32 524H368M32 568H368M32 612H368" stroke="#22313b" stroke-width="1" />
+      <g class="s" font-size="15" fill="#22313b"><text x="32" y="552">Tower on the ridge</text><text x="32" y="596">House around a tree</text><text x="32" y="640">School with one roof</text></g>
+    </Fragment>
+  )}
+  {name === 'coffee' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#2f1d17" />
+      <circle cx="200" cy="216" r="126" fill="#e2703a" />
+      <path d="M136 120H264L272 146V340H128V146Z" fill="#f4e3cf" /><path d="M136 120H264L272 146H128Z" fill="#d9bfa1" />
+      <path d="M200 196C240 206 240 270 200 288C160 270 160 206 200 196Z" fill="#2f1d17" /><path d="M200 198C188 222 212 256 200 286" fill="none" stroke="#e2703a" stroke-width="5" />
+      <text x="200" y="414" class="d" font-size="42" fill="#f4e3cf" text-anchor="middle">It’s on its way</text>
+      <text x="200" y="444" class="s" font-size="15" fill="#d9bfa1" text-anchor="middle">Roasted this morning, packed by noon.</text>
+      <path d="M72 500H328" stroke="#6b4a3c" stroke-width="4" /><path d="M72 500H200" stroke="#e2703a" stroke-width="4" /><circle cx="72" cy="500" r="11" fill="#e2703a" /><circle cx="200" cy="500" r="11" fill="#e2703a" /><circle cx="328" cy="500" r="9" fill="#2f1d17" stroke="#6b4a3c" stroke-width="4" />
+      <g class="s" font-size="14" fill="#f4e3cf" text-anchor="middle"><text x="72" y="534">Roasted</text><text x="200" y="534">Posted</text><text x="328" y="534">Yours</text></g>
+      <rect x="120" y="566" width="160" height="46" fill="#e2703a" /><text x="200" y="594" class="b" font-size="15" fill="#2f1d17" text-anchor="middle">Track the bag</text>
+    </Fragment>
+  )}
+  {name === 'music' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#f2c230" />
+      <g><circle cx="200" cy="232" r="150" fill="#20204a" /><g fill="none" stroke="#5a5a9a" stroke-width="1.5"><circle cx="200" cy="232" r="132" /><circle cx="200" cy="232" r="116" /><circle cx="200" cy="232" r="100" /><circle cx="200" cy="232" r="84" /></g><circle cx="200" cy="232" r="56" fill="#ee6d5e" /><circle cx="200" cy="232" r="8" fill="#f2c230" /></g>
+      <path d="M342 84 330 236 268 288" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+      <text x="32" y="452" class="d" font-size="50" fill="#20204a">Play it badly</text><text x="32" y="500" class="d" font-size="50" fill="#20204a">first</text>
+      <rect x="32" y="528" width="150" height="46" fill="#20204a" /><text x="107" y="557" class="b" font-size="15" fill="#fffaf0" text-anchor="middle">Book a lesson</text>
+      <g fill="#20204a"><rect y="608" width="400" height="56" /></g><g fill="#fffaf0"><rect x="6" y="608" width="44" height="56" /><rect x="54" y="608" width="44" height="56" /><rect x="102" y="608" width="44" height="56" /><rect x="150" y="608" width="44" height="56" /><rect x="198" y="608" width="44" height="56" /><rect x="246" y="608" width="44" height="56" /><rect x="294" y="608" width="44" height="56" /><rect x="342" y="608" width="44" height="56" /></g><g fill="#20204a"><rect x="38" y="608" width="26" height="34" /><rect x="86" y="608" width="26" height="34" /><rect x="182" y="608" width="26" height="34" /><rect x="230" y="608" width="26" height="34" /><rect x="278" y="608" width="26" height="34" /></g>
+    </Fragment>
+  )}
+  {name === 'plants' && (
+    <Fragment>
+      <rect width="400" height="664" fill="#123c33" />
+      <path d="M200 372C130 330 96 230 146 116C190 170 214 270 200 372Z" fill="#3f8a63" /><path d="M200 372C196 270 232 176 318 128C330 236 282 330 200 372Z" fill="#7fb685" /><path d="M200 372C150 372 72 352 44 262C126 258 184 300 200 372Z" fill="#7fb685" /><path d="M200 372C232 306 296 280 362 296C338 356 272 384 200 372Z" fill="#3f8a63" />
+      <path d="M200 372C186 280 166 200 146 116M200 372C228 290 266 206 318 128M200 372C156 326 106 290 44 262M200 372C250 344 302 318 362 296" fill="none" stroke="#123c33" stroke-width="3" />
+      <path d="M144 372H256L244 436H156Z" fill="#f08a5d" />
+      <text x="200" y="500" class="d" font-size="46" fill="#f7efd8" text-anchor="middle">New leaves, less</text>
+      <text x="200" y="530" class="s" font-size="15" fill="#b9d4bd" text-anchor="middle">Everything in the greenhouse, this week only.</text>
+      <rect x="126" y="556" width="148" height="46" fill="#f08a5d" /><text x="200" y="585" class="b" font-size="15" fill="#123c33" text-anchor="middle">Shop the sale</text>
+    </Fragment>
+  )}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .d { font-family: var(--font-display); font-weight: 450; letter-spacing: -1px; }
+  .s { font-family: var(--font-sans); font-weight: 500; }
+  .b { font-family: var(--font-sans); font-weight: 650; }
+</style>

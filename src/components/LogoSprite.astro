@@ -1,0 +1,32 @@
+---
+/** Shared drawing definitions, written once and reused everywhere with <use>. */
+import { ringTop, ringBottom, letterI, letterF } from '../config/logo-paths';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="logo-ring">
+      <path fill="#fbf3e4" d={ringTop} />
+      <path fill="#d9a441" d={ringBottom} />
+      <path fill="#d9a441" d="M26 152.9 33.1 160 26 167.1 18.9 160ZM294 152.9 301.1 160 294 167.1 286.9 160Z" />
+    </g>
+    <g id="logo-if" fill="#1e2b5c"><path d={letterI} /><path d={letterF} /></g>
+    <g id="logo-window">
+      <path d="M108 232V148C108 120 132 106 160 94C188 106 212 120 212 148V232Z" fill="#fbf3e4" stroke="#d9a441" stroke-width="4" stroke-linejoin="round" />
+      <path d="M117 232V154C117 126 141 118 160 106C179 118 203 126 203 154V232" fill="none" stroke="#d9a441" stroke-width="1.2" />
+      <circle cx="160" cy="84" r="6" fill="#d9a441" />
+      <rect x="104" y="232" width="112" height="8" rx="2" fill="#d9a441" />
+      <g fill="#d9a441"><circle cx="146" cy="154" r="3.6" /><circle cx="160" cy="154" r="3.6" /><circle cx="174" cy="154" r="3.6" /></g>
+      <path d="M121 164H199" stroke="#1e2b5c" stroke-width="1.6" />
+      <use href="#logo-if" />
+      <path d="M138 222 160 231 182 222" fill="none" stroke="#d9a441" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <!-- The arch from the logo, as a stencil for framing pictures (104 x 138). -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.0096153846 0.0072463768)" d="M0 138V54C0 26 24 12 52 0C80 12 104 26 104 54V138Z" />
+    </clipPath>
+    <!-- Jaali lattice -->
+    <pattern id="jaali" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6ZM0 0 6 6M16 0 10 6M0 16 6 10M16 16 10 10" fill="none" stroke="#d9a441" stroke-width=".35" />
+    </pattern>
+  </defs>
+</svg>

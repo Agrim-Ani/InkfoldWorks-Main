@@ -1,0 +1,31 @@
+---
+/**
+ * The logo badge, rebuilt in layers so each part can move on its own.
+ * The lettered ring is a separate element: the browser can spin it on the
+ * graphics card without redrawing the rest.
+ *
+ * Layer classes: .b-ring (dots, lettering, diamonds), .b-bands, .b-arch,
+ * .b-inner, .b-finial, .b-sill, .b-dot, .b-line, .b-if, .b-flap
+ */
+interface Props { class?: string; ring?: boolean }
+const { class: className, ring = true } = Astro.props;
+---
+<span class:list={['badge', className]} aria-hidden="true">
+  <svg class="b-ring" viewBox="0 0 320 320">
+    <circle cx="160" cy="160" r="160" fill="#1e2b5c" />
+    <circle cx="160" cy="160" r="150" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="0.1 7" stroke-linecap="round" />
+    {ring && <use href="#logo-ring" />}
+  </svg>
+  <svg class="b-core" viewBox="0 0 320 320">
+    <g class="b-bands" fill="none" stroke="#d9a441">
+      <circle cx="160" cy="160" r="110" stroke-width="3" />
+      <circle cx="160" cy="160" r="104" stroke-width="1" />
+    </g>
+    <use href="#logo-window" />
+  </svg>
+</span>
+
+<style is:global>
+  .badge { position: relative; display: block; aspect-ratio: 1; }
+  .badge > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>

@@ -1,0 +1,45 @@
+---
+/** Small still-life drawings used in the demo website and email. */
+interface Props { kind: 'niche' | 'vase' | 'lamp' | 'bowl' }
+const { kind } = Astro.props;
+---
+{kind === 'niche' && (
+  <svg viewBox="0 0 380 270" preserveAspectRatio="xMidYMid slice">
+    <rect width="380" height="270" fill="#a5432f" />
+    <path d="M0 212H380V270H0Z" fill="#7d2f20" />
+    <path d="M92 212V108C92 66 142 46 190 18C238 46 288 66 288 108V212Z" fill="#7d2f20" />
+    <path d="M106 212V114C106 78 150 60 190 36C230 60 274 78 274 114V212Z" fill="#c9634a" />
+    <circle cx="190" cy="112" r="38" fill="#f0d59b" />
+    <path d="M172 126C172 118 174 112 176 104H204C206 112 208 118 208 126C224 138 232 156 228 178C225 198 212 210 206 214H174C168 210 155 198 152 178C148 156 156 138 172 126Z" fill="#fbf3e4" />
+    <path d="M153 168H227M152 178H228" stroke="#1e2b5c" stroke-width="3" />
+    <path d="M190 104C186 84 192 66 188 44M190 92C200 82 206 72 214 68M189 80C180 72 172 66 164 64" fill="none" stroke="#4c6a55" stroke-width="4" stroke-linecap="round" />
+    <path d="M214 68C224 60 226 50 220 44C212 48 208 58 214 68ZM164 64C154 56 150 48 156 40C166 44 170 54 164 64ZM188 44C180 32 182 22 190 16C198 24 198 34 188 44Z" fill="#4c6a55" />
+    <path d="M286 214C268 214 258 206 254 192H322C318 206 306 214 286 214Z" fill="#d9a441" />
+    <path d="M46 212C46 188 58 178 80 178S114 188 114 212Z" fill="#35437c" />
+  </svg>
+)}
+{kind === 'vase' && (
+  <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="220" height="150" fill="#f0d59b" />
+    <path d="M98 40H122C122 52 124 58 130 64C146 78 146 108 126 124H94C74 108 74 78 90 64C96 58 98 52 98 40Z" fill="#1e2b5c" />
+    <path d="M79 90H141" stroke="#d9a441" stroke-width="3" />
+  </svg>
+)}
+{kind === 'lamp' && (
+  <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="220" height="150" fill="#4c6a55" />
+    <path d="M110 0V34" stroke="#fbf3e4" stroke-width="2" />
+    <path d="M78 92V68C78 50 96 44 110 34C124 44 142 50 142 68V92Z" fill="#d9a441" />
+    <path d="M78 92H142L136 104H84Z" fill="#f0d59b" />
+    <path d="M94 92V72C94 62 102 58 110 52C118 58 126 62 126 72V92Z" fill="#fbf3e4" />
+  </svg>
+)}
+{kind === 'bowl' && (
+  <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="220" height="150" fill="#cdd3ea" />
+    <circle cx="92" cy="62" r="13" fill="#d9a441" /><circle cx="116" cy="58" r="15" fill="#f0d59b" /><circle cx="138" cy="64" r="10" fill="#d9a441" />
+    <path d="M62 70H158C158 100 138 118 128 120H92C82 118 62 100 62 70Z" fill="#a5432f" />
+    <path d="M65 82H155" stroke="#f0d59b" stroke-width="3" />
+    <path d="M60 70H160" stroke="#7d2f20" stroke-width="5" stroke-linecap="round" />
+  </svg>
+)}

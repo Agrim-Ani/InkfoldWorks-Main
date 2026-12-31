@@ -1,0 +1,29 @@
+---
+/** CHECK: a plain-language draft that describes what this site does today. */
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title="Privacy | Inkfold Works" description="What Inkfold Works does with the details you send through this website.">
+  <article class="on-cream page">
+    <div class="wrap">
+      <h1 class="heading">Privacy</h1>
+      <div class="text">
+        <p>This site asks only for what you type into the contact form: your name, your email address, what you need, your budget and your message.</p>
+        <h2>What we use it for</h2>
+        <p>We use it to reply to you and to plan your project. We do not sell it or use it for advertising.</p>
+        <h2>Who handles it</h2>
+        <p>A form service called Web3Forms delivers your message to our inbox, which is run by Google Workspace. Web3Forms also keeps a copy for a limited time, and may store your IP address, your browser type and the time you sent it.</p>
+        <h2>Cookies and tracking</h2>
+        <p>This site sets no cookies and has no analytics. Your browser stores one small note so the opening animation plays only on your first visit.</p>
+        <h2>Seeing or deleting your details</h2>
+        <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will send you what we hold, correct it or delete it.</p>
+      </div>
+    </div>
+  </article>
+</Base>
+<style>
+  .page { padding-block: calc(var(--bar) + 80px) var(--space); }
+  .text { max-width: 38em; margin-top: 2.5rem; }
+  h2 { margin: 1.6em 0 0.3em; font-size: 1.7rem; font-weight: 450; letter-spacing: -0.01em; }
+  a { text-decoration: underline var(--color-gold) 2px; text-underline-offset: 5px; }
+</style>

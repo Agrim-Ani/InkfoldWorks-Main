@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/* ---------- Fonts (self-hosted, trimmed by tools/build-fonts.py) ---------- */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/fraunces-display.woff2') format('woff2');
+  font-weight: 300 600;
+  font-display: swap;
+}
+@font-face {
+  /* Holds only the letters i and f. Used for the monogram moments. */
+  font-family: 'Fraunces If';
+  src: url('../assets/fonts/fraunces-italic.woff2') format('woff2');
+  font-weight: 300 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope-rupee.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+/* Fallbacks sized to match, so text does not jump when the fonts arrive. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia'), local('Gelasio'), local('Times New Roman');
+  size-adjust: 96%;
+  ascent-override: 102%;
+  descent-override: 27%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 104%;
+  ascent-override: 102%;
+  descent-override: 29%;
+}
+
+/* ---------- Brand tokens. Each one is also a Tailwind class (bg-indigo...) ---------- */
+@theme {
+  --color-indigo: #1e2b5c;
+  --color-indigo-deep: #151f47;
+  --color-indigo-soft: #35437c;
+  --color-mist: #cdd3ea; /* secondary text on indigo, 9.3:1 */
+  --color-gold: #d9a441; /* on indigo only, 6.0:1 */
+  --color-gold-light: #f0d59b;
+  --color-gold-deep: #7f560f; /* gold text on cream, 5.9:1 */
+  --color-cream: #fbf3e4;
+  --color-cream-deep: #f4e6c9;
+  --color-paper: #fffbf3;
+  --color-madder: #a5432f; /* sample artwork only */
+  --color-neem: #4c6a55; /* sample artwork only */
+
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  --font-if: 'Fraunces If', 'Fraunces', Georgia, serif;
+  --font-sans: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+
+  --ease-ink: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:root {
+  --bar: 64px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --space: clamp(88px, 13vw, 176px);
+}
+@media (min-width: 900px) {
+  :root { --bar: 76px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  :root { --bar: 54px; }
+}
+
+@layer base {
+  html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+  html:not(.motion) { scroll-behavior: auto; }
+  body {
+    background: var(--color-cream);
+    color: var(--color-indigo);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-indigo));
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .on-indigo { --focus: var(--color-gold-light); }
+  .on-cream { --focus: var(--color-indigo); }
+  ::selection { background: var(--color-gold); color: var(--color-indigo); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+
+  .heading {
+    font-size: clamp(2.35rem, 1.3rem + 4.3vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3rem); line-height: 1.55; }
+
+  .the-if { font-family: var(--font-if); font-style: italic; letter-spacing: 0; }
+
+  /* Buttons are shaped like a palace cartouche: a bar with scooped corners. */
+  .btn {
+    --fill: var(--color-gold);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.75rem 1.6rem;
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--color-indigo);
+    text-align: center;
+    isolation: isolate;
+    cursor: pointer;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    --r: 9px;
+    mask:
+      radial-gradient(circle var(--r) at 0 0, #0000 97%, #000),
+      radial-gradient(circle var(--r) at 100% 0, #0000 97%, #000),
+      radial-gradient(circle var(--r) at 0 100%, #0000 97%, #000),
+      radial-gradient(circle var(--r) at 100% 100%, #0000 97%, #000);
+    mask-composite: intersect;
+    transition: transform 0.35s var(--ease-ink), background-color 0.2s;
+  }
+  .btn-quiet { --fill: var(--color-indigo-soft); color: var(--color-cream); }
+  .btn-indigo { --fill: var(--color-indigo); color: var(--color-cream); }
+  @media (hover: hover) {
+    .btn:hover::before { transform: scale(1.035, 1.06); }
+  }
+  .btn:active::before { transform: scale(0.98); }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  /* Thin gold rule with a diamond, as in the logo. */
+  .rule { display: flex; align-items: center; gap: 14px; color: var(--color-gold); }
+  .rule::before, .rule::after { content: ''; flex: 1; height: 1px; background: currentColor; }
+  .rule i { width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
+
+  .skip {
+    position: fixed; left: 16px; top: 12px; z-index: 100;
+    padding: 12px 20px; background: var(--color-gold); color: var(--color-indigo); font-weight: 650;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+}
+
+/* Lenis (smooth scrolling on desktop) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* SplitText wraps each line in a mask. Leave room for tails like g and y. */
+.line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+/* Custom cursor (mouse only, added by scripts/pointer.ts) */
+.has-cursor, .has-cursor :is(a, button, summary, label) { cursor: none; }
+.has-cursor :is(input:not([type='radio']), textarea) { cursor: text; }
+.has-cursor :is(select, dialog, dialog *) { cursor: auto; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; }
+.cursor i { position: absolute; width: 12px; height: 12px; margin: -6px; background: var(--color-gold); border: 1.5px solid var(--color-indigo); box-shadow: 0 0 0 1px var(--color-cream); border-radius: 50%; transition: transform 0.25s var(--ease-ink), border-radius 0.25s; }
+.cursor.over i { transform: rotate(45deg) scale(1.25); border-radius: 0; }
+.cursor.off { visibility: hidden; }
